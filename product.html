@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sách "Hạ Đỏ" - DryFish Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    #toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 8px;
+        padding: 16px;
+        position: fixed;
+        z-index: 100;
+        right: 30px;
+        bottom: 30px;
+        font-size: 14px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    #toast.show {
+        visibility: visible;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+    @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+    @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">DryFish Store</a>
+            <div class="hidden md:flex flex-1 mx-8 relative">
+                <input type="text" placeholder="Tìm kiếm sản phẩm..." class="w-full border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:border-blue-500">
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="flex space-x-6 items-center">
+                <a href="cart.html" class="text-gray-600 hover:text-blue-600 text-center"><i class="fas fa-shopping-cart text-xl"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-4 text-sm text-gray-500">
+        <a href="index.html" class="hover:text-blue-600">Trang chủ</a> 
+        <i class="fas fa-chevron-right text-xs mx-2"></i> 
+        <a href="#" class="hover:text-blue-600">Sách Văn học</a>
+        <i class="fas fa-chevron-right text-xs mx-2"></i> 
+        <span class="text-gray-800 font-medium">Hạ Đỏ - Nguyễn Nhật Ánh</span>
+    </div>
+
+    <main class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-lg shadow-sm p-6 flex flex-col md:flex-row gap-8">
+            
+            <div class="md:w-2/5">
+                <div class="border rounded-lg overflow-hidden mb-4">
+                    <img src="images/hado.jpg" alt="Bìa sách Hạ Đỏ" class="w-full h-auto object-cover">
+                </div>
+                <div class="flex gap-4">
+                    <img src="https://via.placeholder.com/100x100?text=Anh+1" class="w-20 h-20 border-2 border-blue-600 rounded cursor-pointer object-cover">
+                    <img src="https://via.placeholder.com/100x100?text=Anh+2" class="w-20 h-20 border rounded cursor-pointer hover:border-blue-400 object-cover">
+                </div>
+            </div>
+
+            <div class="md:w-3/5">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Hạ Đỏ - Nguyễn Nhật Ánh (Tái Bản)</h1>
+                
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400 text-sm mr-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-gray-500 text-sm border-l pl-2">(450 Đánh giá) | Đã bán: 1.2k</span>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                    <div class="flex items-end gap-3">
+                        <span class="text-3xl font-bold text-red-600">85.000đ</span>
+                        <span class="text-gray-400 line-through mb-1">110.000đ</span>
+                        <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded">-22%</span>
+                    </div>
+                </div>
+
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Một trong những tác phẩm tiêu biểu viết về tuổi học trò mang đậm bản sắc văn học Việt Nam. Câu chuyện về một mùa hè đáng nhớ ở vùng quê, mang theo những rung động đầu đời trong trẻo và cả những nỗi buồn man mác.
+                </p>
+
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="font-medium text-gray-700">Số lượng:</span>
+                    <div class="flex border rounded border-gray-300">
+                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-600">-</button>
+                        <input type="text" value="1" class="w-12 text-center border-x border-gray-300 focus:outline-none">
+                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-600">+</button>
+                    </div>
+                    <span class="text-sm text-gray-500">Sẵn hàng</span>
+                </div>
+
+                <div class="flex gap-4">
+                        <button id="add-to-cart-btn" class="flex-1 bg-red-50 text-red-600 border border-red-600 font-bold py-3 rounded-md hover:bg-red-100 transition">
+                         <i class="fas fa-cart-plus mr-2"></i> THÊM VÀO GIỎ
+                        </button>
+                    <button class="flex-1 bg-red-600 text-white font-bold py-3 rounded-md hover:bg-red-700 transition">
+                        MUA NGAY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Sản phẩm tương tự</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            
+            <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition duration-300 border border-gray-100">
+                <img src="images/aotet.jpg" alt="Áo Tết" class="w-full h-48 object-cover rounded-t-lg">
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 truncate">Áo Tết - Nguyễn Ngọc Tư</h3>
+                    <p class="text-red-500 font-bold">65.000đ</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition duration-300 border border-gray-100">
+                <img src="images/matbiec.jpg" alt="Mắt Biếc" class="w-full h-48 object-cover rounded-t-lg">
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 truncate">Mắt Biếc - Nguyễn Nhật Ánh</h3>
+                    <p class="text-red-500 font-bold">95.000đ</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition duration-300 border border-gray-100">
+                <img src="images/tho.jpg" alt="Sách" class="w-full h-48 object-cover rounded-t-lg">
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 truncate">Cho Tôi Xin Một Vé Đi Tuổi Thơ</h3>
+                    <p class="text-red-500 font-bold">75.000đ</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition duration-300 border border-gray-100">
+                <img src="images/cogai.jpg" alt="Sách" class="w-full h-48 object-cover rounded-t-lg">
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 truncate">Cô Gái Đến Từ Hôm Qua</h3>
+                    <p class="text-red-500 font-bold">80.000đ</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-8 mt-4">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 DryFish Store. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+<div id="toast"><i class="fas fa-check-circle text-green-400 mr-2"></i> Đã thêm sản phẩm vào giỏ hàng thành công!</div>
+<script>
+    const cartBtn = document.getElementById('add-to-cart-btn');
+    const toast = document.getElementById('toast');
+    
+    // Giả sử số lượng hiện tại trong giỏ hàng (bạn có thể thêm id="cart-count" vào thẻ số lượng trên header)
+    let count = 0; 
+    const cartBadge = document.querySelector('.fa-shopping-cart + span') || null;
+
+    cartBtn.addEventListener('click', function() {
+        // 1. Hiển thị thông báo
+        toast.className = "show";
+        
+        // 2. Sau 3 giây thì ẩn thông báo đi
+        setTimeout(function(){ 
+            toast.className = toast.className.replace("show", ""); 
+        }, 3000);
+
+        // 3. Tăng số lượng trên icon giỏ hàng (nếu có)
+        if(cartBadge) {
+            count++;
+            cartBadge.innerText = count;
+            cartBadge.classList.add('animate-bounce'); // Thêm hiệu ứng nảy cho vui mắt
+            setTimeout(() => cartBadge.classList.remove('animate-bounce'), 1000);
+        }
+    });
+</script>
+</body>
+</html>

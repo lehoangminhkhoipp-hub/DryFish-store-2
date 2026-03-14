@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - DryFish Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">DryFish Store</a>
+            <div class="text-sm text-gray-500">
+                <i class="fas fa-lock mr-1"></i> Thanh toán an toàn
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <div class="lg:w-2/3 space-y-6">
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm mr-3">1</span>
+                        Thông tin giao hàng
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium mb-1">Họ và tên *</label>
+                            <input type="text" placeholder="Nhập họ tên người nhận" class="w-full border rounded px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Số điện thoại *</label>
+                            <input type="tel" placeholder="Ví dụ: 090xxxxxxx" class="w-full border rounded px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Email (để nhận đơn hàng)</label>
+                            <input type="email" placeholder="email@vietham.com" class="w-full border rounded px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium mb-1">Địa chỉ cụ thể *</label>
+                            <input type="text" placeholder="Số nhà, tên đường, phường/xã..." class="w-full border rounded px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium mb-1">Ghi chú (tùy chọn)</label>
+                            <textarea rows="2" placeholder="Ví dụ: Giao giờ hành chính..." class="w-full border rounded px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="bg-blue-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm mr-3">2</span>
+                        Phương thức thanh toán
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-center p-4 border rounded cursor-pointer hover:bg-blue-50 transition border-blue-500 bg-blue-50">
+                            <input type="radio" name="payment" checked class="w-4 h-4 text-blue-600">
+                            <div class="ml-4">
+                                <span class="block font-bold">Thanh toán khi nhận hàng (COD)</span>
+                                <span class="text-xs text-gray-500">Bạn sẽ thanh toán bằng tiền mặt cho nhân viên giao hàng</span>
+                            </div>
+                            <i class="fas fa-money-bill-wave ml-auto text-green-500 text-xl"></i>
+                        </label>
+                        
+                        <label class="flex items-center p-4 border rounded cursor-pointer hover:bg-gray-50 transition">
+                            <input type="radio" name="payment" class="w-4 h-4 text-blue-600">
+                            <div class="ml-4">
+                                <span class="block font-bold">Chuyển khoản ngân hàng</span>
+                                <span class="text-xs text-gray-500">Quét mã QR hoặc chuyển khoản nhanh 24/7</span>
+                            </div>
+                            <i class="fas fa-university ml-auto text-blue-500 text-xl"></i>
+                        </label>
+
+                        <label class="flex items-center p-4 border rounded cursor-pointer hover:bg-gray-50 transition opacity-60">
+                            <input type="radio" name="payment" disabled class="w-4 h-4">
+                            <div class="ml-4">
+                                <span class="block font-bold text-gray-400">Ví MoMo (Sắp có)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-1/3">
+                <div class="bg-white rounded-lg shadow-sm p-6 sticky top-6 border border-blue-100">
+                    <h2 class="text-lg font-bold border-b pb-4 mb-4">Đơn hàng (2 sản phẩm)</h2>
+                    
+                    <div class="space-y-4 mb-6 max-h-60 overflow-y-auto pr-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative">
+                                    <img src="images/hado.jpg" class="w-12 h-12 rounded border">
+                                    <span class="absolute -top-2 -right-2 bg-gray-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">1</span>
+                                </div>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Hạ Đỏ - N.N.Ánh</span>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">85.000đ</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="relative">
+                                    <img src="images/tainghe.jpg" class="w-12 h-12 rounded border">
+                                    <span class="absolute -top-2 -right-2 bg-gray-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">1</span>
+                                </div>
+                                <span class="ml-3 text-sm font-medium text-gray-700">Tai nghe Sony...</span>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">1.200.000đ</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 border-t pt-4 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>Tạm tính:</span>
+                            <span>1.285.000đ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Phí vận chuyển:</span>
+                            <span>0đ</span>
+                        </div>
+                        <div class="flex justify-between text-red-500">
+                            <span>Giảm giá:</span>
+                            <span>-20.000đ</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold text-gray-900 pt-2">
+                            <span>Tổng cộng:</span>
+                            <span class="text-red-600">1.265.000đ</span>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-blue-600 text-white font-bold py-4 rounded-lg mt-6 hover:bg-blue-700 transition uppercase shadow-lg shadow-blue-200">
+                        ĐẶT HÀNG NGAY
+                    </button>
+                    
+                    <p class="text-[10px] text-gray-400 text-center mt-4 italic">
+                        Bằng việc nhấn "Đặt hàng ngay", bạn đồng ý với các điều khoản dịch vụ của chúng tôi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        &copy; 2026 DryFish Store | Hệ thống thanh toán bảo mật 256-bit
+    </footer>
+
+</body>
+</html>

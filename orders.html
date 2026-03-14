@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử đơn hàng - DryFish Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">Châu Phú Store</a>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-medium hidden md:inline">Chào, Châu Phú!</span>
+                <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full border">
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10 max-w-4xl">
+        <h1 class="text-2xl font-bold mb-8 flex items-center">
+            <i class="fas fa-history mr-3 text-blue-600"></i> Lịch sử mua hàng
+        </h1>
+
+        <div class="space-y-6">
+            
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
+                    <div>
+                        <span class="text-xs text-gray-500 uppercase font-bold">Mã đơn hàng:</span>
+                        <span class="text-sm font-mono font-bold ml-1">#CPS99281</span>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs font-bold rounded-full">
+                        <i class="fas fa-truck mr-1"></i> Đang giao hàng
+                    </span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="images/hado.jpg" class="w-16 h-16 rounded object-cover border">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-gray-800">Hạ Đỏ - Nguyễn Nhật Ánh</h4>
+                            <p class="text-sm text-gray-500">Số lượng: 1</p>
+                        </div>
+                        <span class="font-bold text-blue-600 text-lg">85.000đ</span>
+                    </div>
+                    <div class="border-t pt-4 flex justify-between items-center">
+                        <p class="text-xs text-gray-400">Ngày đặt: 14/03/2026</p>
+                        <button class="text-blue-600 text-sm font-bold hover:underline">Xem chi tiết</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
+                    <div>
+                        <span class="text-xs text-gray-500 uppercase font-bold">Mã đơn hàng:</span>
+                        <span class="text-sm font-mono font-bold ml-1">#CPS88720</span>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs font-bold rounded-full">
+                        <i class="fas fa-check-circle mr-1"></i> Đã hoàn thành
+                    </span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="images/tainghe.jpg" class="w-16 h-16 rounded object-cover border">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-gray-800">Tai nghe Bluetooth Sony</h4>
+                            <p class="text-sm text-gray-500">Số lượng: 1</p>
+                        </div>
+                        <span class="font-bold text-blue-600 text-lg">1.200.000đ</span>
+                    </div>
+                    <div class="border-t pt-4 flex justify-between items-center">
+                        <p class="text-xs text-gray-400">Ngày đặt: 02/02/2026</p>
+                        <div class="flex gap-2">
+                            <button class="bg-gray-800 text-white px-4 py-2 rounded text-xs hover:bg-black">Mua lại</button>
+                            <button class="border border-gray-300 px-4 py-2 rounded text-xs hover:bg-gray-50">Đánh giá</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden opacity-75">
+                <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
+                    <div>
+                        <span class="text-xs text-gray-500 uppercase font-bold">Mã đơn hàng:</span>
+                        <span class="text-sm font-mono font-bold ml-1">#CPS11022</span>
+                    </div>
+                    <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-bold rounded-full">
+                        Đã hủy đơn
+                    </span>
+                </div>
+                <div class="p-6 italic text-gray-500">
+                    Sản phẩm này không còn khả dụng trong lịch sử xem nhanh.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 text-center">
+            <a href="index.html" class="text-blue-600 hover:underline"><i class="fas fa-shopping-bag mr-2"></i> Tiếp tục mua sắm</a>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t py-8 mt-10">
+        <div class="container mx-auto px-4 text-center text-gray-400 text-xs">
+            Hỗ trợ khách hàng: 1900-XXXX | dryfish-store.com
+        </div>
+    </footer>
+
+</body>
+</html>
